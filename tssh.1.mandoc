@@ -1,6 +1,7 @@
-.\" Handcrafted by Thomas O. Kupper
+.\" Handcrafted by Thomas O. Kupper <tom@kupper.org>
 .\"
-.Dd $Mdocdate: December 23 2026 $
+.\" $OpenBSD: tssh.1,v 1.000 2026/12/28 00:00:00 toku Exp $
+.Dd $Mdocdate: December 28 2026 $
 .Dt TSSH 1
 .Os
 .Sh NAME
@@ -55,26 +56,27 @@
 .Op Ar command Op Ar argument ...
 .Sh DESCRIPTION
 .Nm
-is an SSH client designed as a drop-in replacement for the OpenSSH
-client. It supports common OpenSSH client options and SSH configuration, and
-adds an interactive host selector, batch login, password and keyboard-interactive
-authentication helpers, file transfer, and other features.
+is an SSH client designed as a drop-in replacement for the OpenSSH client.
+It supports common OpenSSH client options and SSH configuration, and
+adds an interactive host selector, batch login, password and
+keyboard-interactive authentication helpers, file transfer, and other features.
 .Pp
 When
 .Ar destination
 is omitted,
 .Nm
-opens an interactive host-selection prompt. The prompt can search configured hosts
-and, in supported terminals, select multiple hosts for batch login. A destination
-may be a host alias from the SSH configuration file or
+opens an interactive host-selection prompt.
+The prompt can search configured hosts and, in supported terminals, select
+multiple hosts for batch login.
+A destination may be a host alias from the SSH configuration file or
 .Sm off
-.No Oo user @ Oc hostname Op : port .
+.Oo user @ Oc hostname Op : port .
 .Sm on
 .Pp
 In addition to ordinary TCP SSH,
 .Nm
 can use the UDP transport provided by
-.Nm tsshd . 
+.Nm tsshd .
 UDP mode supports reconnection and session roaming over changing network paths.
 The server must have
 .Nm tsshd
@@ -85,8 +87,9 @@ also integrates with
 .Nm trzsz
 for file transfer and with
 .Nm lrzsz
-for ZMODEM transfers. These features require the corresponding tools and
-configuration; see the project documentation for details.
+for ZMODEM transfers.
+These features require the corresponding tools and configuration; see the
+project documentation for details.
 .Pp
 .Nm
 can also be selected as the SSH transport by
@@ -103,7 +106,7 @@ The positional arguments are
 .It Ar destination
 Host alias from the SSH configuration file, or
 .Sm off
-.No Oo user @ Oc hostname Op : port .
+.Oo user @ Oc hostname Op : port .
 .Sm on
 .Pp
 .It Ar command
@@ -111,8 +114,8 @@ Command to execute on the remote host instead of starting a login shell.
 .Pp
 .It Ar argument
 Additional arguments passed to the remote command.
+.El
 .Sh OPTIONS
-.Pp
 .Ss OpenSSH-compatible options
 .Bl -tag -width Ds -compact
 .It Fl 4
@@ -144,8 +147,9 @@ This option may be specified more than once.
 .Pp
 .It Fl F Ar configfile
  Use an alternative per-user SSH configuration file instead of the
-default. This command-line option takes precedence over
-.Bb ConfigPath
+default.
+This command-line option takes precedence over
+.Cm ConfigPath
 in the
 .Nm
 configuration file.
@@ -153,38 +157,41 @@ configuration file.
 .It Fl f
 Run
 .Nm
-in the background. This option implies
+in the background.
+This option implies
 .Fl n .
 .Pp
 .It Fl g
 Allow remote hosts to connect to locally forwarded ports.
 .Pp
 .It Fl i Ar identity_file
-Read the specified private key for public-key authentication. This
-option may be specified more than once.
+Read the specified private key for public-key authentication.
+This option may be specified more than once.
 .Pp
 .It Fl J Ar destination
-Connect to the target host through one or more jump hosts. Multiple
-jump hosts may be separated by commas.
+Connect to the target host through one or more jump hosts.
+Multiple jump hosts may be separated by commas.
 .Pp
 .It Fl L Ar forward_spec
 Forward a local TCP port or Unix-domain socket to a destination reachable
-from the remote side. A TCP forwarding specification has the form
+from the remote side.
+A TCP forwarding specification has the form
 .Oo Ar bind_addr : Oc Ns Ar port : Ns Ar host : Ns Ar hostport .
 A socket forwarding specification can use
 .Oo Ar bind_addr : Oc Ns Ar port : Ns Ar remote_socket ,
 .Ar local_socket : Ns Ar host : Ns Ar hostport ,
 or
 .Ar local_socket : Ns Ar remote_socket .
-Both TCP and UDP forwarding are supported. Prefix the specification
-with
-.Cm udp/
+Both TCP and UDP forwarding are supported.
+Prefix the specification with
+.Cm udp Ns /
 (also
-.Cm udp:, udp_,
+.Cm udp Ns :, udp Ns _,
 or
-.Cm udp- Ns
+.Cm udp Ns - Ns
 ) to request UDP
-forwarding; UDP forwarding requires UDP mode. See
+forwarding; UDP forwarding requires UDP mode.
+See
 .Sx UDP PORT FORWARDING .
 This option may be specified more than once.
 .Pp
@@ -195,8 +202,8 @@ Log in to the remote machine using the specified user name.
 Enable master mode for connection multiplexing.
 .Pp
 .It Fl N
-Do not execute a remote command. This is useful for port forwarding
-and master connections.
+Do not execute a remote command.
+This is useful for port forwarding and master connections.
 .Pp
 .It Fl n
 Do not read from standard input.
@@ -204,14 +211,13 @@ Do not read from standard input.
 .It Fl O Ar ctl_cmd
 Send a control command to a multiplexing master.
 .Nm
-supports all control command words supported by OpenSSH. The commands available
-depend on the OpenSSH version.
+supports all control command words supported by OpenSSH.
+The commands available depend on the OpenSSH version.
 .Pp
 .It Fl o Ar key Ns = Ns Ar value Op Fl o Ar key Ns = Ns Ar value  Op ...
 Set an option in the format used by
 .Xr ssh_config 5 .
 For example:
-
     `tssh -o ProxyCommand="ssh proxy nc %h %p"`
 .Pp
 .It Fl p Ar port
@@ -219,26 +225,28 @@ Connect to the remote host using the specified port.
 .Pp
 .It Fl R Ar forward_spec
 Forward a remote TCP port or Unix-domain socket to a destination reachable
-from the local side. A TCP forwarding specification has the form
+from the local side.
+A TCP forwarding specification has the form
 .Oo Ar bind_addr : Oc Ns Ar port : Ns Ar host : Ns Ar hostport .
 A socket forwarding specification can use
 .Oo Ar bind_addr : Oc Ns Ar port : Ns Ar local_socket ,
 .Ar remote_socket : Ns Ar host : Ns Ar hostport ,
 or
 .Ar remote_socket : Ns Ar local_socket .
-Both TCP and UDP forwarding are supported. Prefix the specification
-with
+Both TCP and UDP forwarding are supported.
+Prefix the specification with
 .Cm udp/
 (also
-.Cm udp: , udp_ ,
-or 
+.Cm udp : , udp Ns _ ,
+or
 .Cm udp- Ns
-) to request UDP forwarding; UDP forwarding requires UDP mode. See
+) to request UDP forwarding; UDP forwarding requires UDP mode.
+See
 .Sx UDP PORT FORWARDING .
 This option may be specified more than once.
 .It Fl S Ar ctl_path
 Specify the control socket path for connection multiplexing.
-.It Fl s 
+.It Fl s
 Request invocation of a remote subsystem.
 .It Fl T
 Disable pseudo-terminal allocation.
@@ -250,7 +258,8 @@ Show the short version number and exit.
 Show detailed version information and exit.
 .It Fl W Ar host : Ns Ar port
 Forward standard input and standard output to the specified host and
-port on the remote side. This is commonly used with
+port on the remote side.
+This is commonly used with
 .Cm ProxyCommand .
 .It Fl X
 Enable untrusted X11 forwarding.
@@ -258,25 +267,29 @@ Enable untrusted X11 forwarding.
 Disable X11 forwarding.
 .It Fl Y
 Enable trusted X11 forwarding.
+.El
 .Ss tssh-specific options
 .Bl -tag -width Ds -compact
 .It Fl h , -help
 Show help and exit.
 .It Fl -attach
-Attach to an existing UDP session. This option implies
+Attach to an existing UDP session.
+This option implies
 .Fl -udp .
 .It Fl -client
 Force the trzsz process on a jump host to run in client mode.
 .It Fl -debug
 Enable verbose debugging output, equivalent to the verbosity of OpenSSH
 .Fl vvv .
-.It Fl -dns Oo udp://|tcp:// Ns Oc Ns host Ns Op : Ns port 
-Use the specified DNS server instead of the system resolver. The
-default port is 53. The
+.It Fl -dns Oo udp://|tcp:// Ns Oc Ns host Ns Op : Ns port
+Use the specified DNS server instead of the system resolver.
+The default port is 53.
+The
 .Cm udp://
 or
 .Cm tcp://
-prefix selects the DNS transport. This option overrides
+prefix selects the DNS transport.
+This option overrides
 .Cm CustomDnsServer .
 .It Fl -download-path Ar path
 Set the local destination directory for files received through trzsz
@@ -285,9 +298,9 @@ Set the local destination directory for files received through trzsz
 Enable dragging files and directories into the terminal to upload them to the
 remote host.
 .It Fl -enc-secret
-Obfuscate a secret for use in the tssh configuration. This is not
-secure encryption and must not be used as a substitute for protecting
-the configuration file and its contents.
+Obfuscate a secret for use in the tssh configuration.
+This is not secure encryption and must not be used as a substitute for
+protecting the configuration file and its contents.
 .It Fl -install-path Ar path
 Set the remote installation directory used by
 .Fl  -install-trzsz
@@ -297,11 +310,11 @@ The default is
 .Pa ~/.local/bin/ .
 .It Fl -install-trzsz
 Install
-.Cm trzsz 
+.Cm trzsz
 on the remote host.
 .It Fl -install-tsshd
 Install
-.Cm tsshd 
+.Cm tsshd
 on the remote host.
 .It Fl -kcp
 Use KCP as the transport protocol for SSH over UDP.
@@ -314,15 +327,17 @@ Use QUIC as the transport protocol for SSH over UDP.
 .It Fl -reconnect
 Restart
 .Cm tssh
-and reconnect after the process exits. In foreground mode,
-.Cm tssh 
+and reconnect after the process exits.
+In foreground mode,
+.Cm tssh
 prompts before restarting; in background mode, it restarts automatically.
 This option does not resume the previous SSH session.
 .It Fl -relay
 Force the trzsz process on a jump host to run in relay mode.
 .It Fl -remove-host-key
-Remove the matching host key entry from the user known-hosts files
-before connecting. A backup of a modified file is saved with the
+Remove the matching host key entry from the user known-hosts files before
+connecting.
+A backup of a modified file is saved with the
 .Pa .old
 suffix.
 .It Fl -tcp
@@ -333,11 +348,11 @@ from the SSH configuration.
  Enable trace logs for trzsz detection and debugging.
 .It Fl -trzsz-bin-path Ar path
 Use the specified local
-.Cm trzsz 
+.Cm trzsz
 installation archive instead of downloading one.
 .It Fl -trzsz-version Ar version
 Install the specified
-.Cm trzsz 
+.Cm trzsz
 version.
 .It Fl -tsshd-bin-path Ar path
 Use the specified local
@@ -346,16 +361,17 @@ installation archive instead of downloading one.
 .It Fl -tsshd-path Ar path
 Specify the path to the
 .Xr tsshd 1
-executable on the remote host. If this option is not set, the server
-searches for
+executable on the remote host.
+If this option is not set, the server searches for
 .Xr tsshd 1
 in
 .Ev PATH .
 .It Fl -tsshd-port Ar port-spec
 Specify the UDP ports on which
 .Xr tsshd 1
-listens. The value may contain comma-separated port numbers and port
-ranges. The default range is
+listens.
+The value may contain comma-separated port numbers and port ranges.
+The default range is
 .Ar 61001-61999 .
 .It Fl -tsshd-version Ar version
 Install the specified
@@ -364,14 +380,17 @@ version.
 .It Fl -udp
 Use SSH over UDP, in conjunction with
 .Xr tsshd 1
-on the remote host. QUIC is the default UDP transport protocol.
+on the remote host.
+QUIC is the default UDP transport protocol.
 .It Fl -upload-file Ar path
-Upload the specified local file or directory to the remote host. This
-option may be specified more than once.
+Upload the specified local file or directory to the remote host.
+This option may be specified more than once.
 .It Fl -zmodem
-Enable ZMODEM file transfer using lrzsz (rz and sz). The required
+Enable ZMODEM file transfer using lrzsz (rz and sz).
+The required
 .Cm lrzsz
 programs must be available on the local and remote hosts.
+.El
 .Nm
 To come ...
 .Sh AUTHORS
